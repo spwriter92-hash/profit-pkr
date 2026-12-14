@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16834a">
+  <title>ProfitPKR — Investment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="logged-out">
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">P</span> Profit<span>PKR</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  <nav id="nav"><a href="#plans" class="protected-link">Plans</a><a href="#deposit" class="protected-link">Deposit</a><a href="#account">Login / Sign up</a><a href="#how" class="protected-link">How it works</a></nav>
+</header>
+<main>
+  <section class="hero protected">
+    <div class="hero-copy">
+      <span class="eyebrow">SIMPLE • TRANSPARENT • MOBILE FRIENDLY</span>
+      <h1>Welcome to <em>ProfitPKR</em></h1>
+      <p>Explore the available plan amounts and submit a payment for manual verification. All deposits remain pending until an administrator verifies the payment.</p>
+      <a class="primary-btn" href="#plans">View plans</a>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">ProfitPKR</div>
+      <div class="hero-amount">Invest responsibly</div>
+      <div class="hero-note">No guaranteed returns. Review all terms before sending money.</div>
+      <div class="leaf">₨</div>
+    </div>
+  </section>
+
+  <section id="plans" class="section protected">
+    <div class="section-heading"><span class="eyebrow">CHOOSE AN AMOUNT</span><h2>Investment plans</h2><p>These are plan amounts only, not a promise of profit or a guaranteed payout.</p></div>
+    <div class="notice" role="note"><strong>Important:</strong> Displayed daily figures are unverified and are not guaranteed returns or a promise of payment. This website does not currently process investments.</div>
+    <div class="plans">
+      <article class="plan"><span class="plan-tag">PLAN 01</span><h3>Starter</h3><div class="price">₨3,000</div><p class="daily-target">Displayed daily figure (unverified): <strong>₨360</strong></p><button class="outline-btn choose" data-amount="3000">Select plan</button></article>
+      <article class="plan featured"><span class="plan-tag">PLAN 02</span><h3>Basic</h3><div class="price">₨6,000</div><p class="daily-target">Displayed daily figure (unverified): <strong>₨750</strong></p><button class="primary-btn choose" data-amount="6000">Select plan</button></article>
+      <article class="plan"><span class="plan-tag">PLAN 03</span><h3>Growth</h3><div class="price">₨15,000</div><p class="daily-target">Displayed daily figure (unverified): <strong>₨2,100</strong></p><button class="outline-btn choose" data-amount="15000">Select plan</button></article>
+      <article class="plan"><span class="plan-tag">PLAN 04</span><h3>Premium</h3><div class="price">₨30,000</div><p class="daily-target">Displayed daily figure (unverified): <strong>₨4,600</strong></p><button class="outline-btn choose" data-amount="30000">Select plan</button></article>
+    </div>
+  </section>
+
+  <section id="deposit" class="section deposit-section protected">
+    <div class="section-heading"><span class="eyebrow">PAYMENT SUBMISSION</span><h2>Deposit with Raast QR</h2><p>Use JazzCash or Easypaisa only if the app supports scanning this Raast QR. Before confirming, check that the recipient shown in your payment app is <strong>SAMAIRA Shop</strong>.</p></div>
+    <div class="deposit-grid">
+      <div class="qr-panel">
+        <div class="qr-title">Scan to pay</div>
+        <img src="assets/deposit-qr.webp" alt="JazzCash Raast QR code for SAMAIRA Shop">
+        <div class="recipient">Recipient: <strong>SAMAIRA Shop</strong></div>
+        <p class="small">Do not pay if the recipient name or payment details differ from what you expect.</p>
+      </div>
+      <form id="depositForm" class="deposit-form">
+        <label>Selected plan amount
+          <select id="amount" required>
+            <option value="">Choose an amount</option>
+            <option value="3000">₨3,000</option><option value="6000">₨6,000</option>
+            <option value="15000">₨15,000</option><option value="30000">₨30,000</option>
+          </select>
+        </label>
+        <label>Payment method
+          <select id="method" required><option value="">Choose method</option><option>JazzCash (Raast)</option><option>Easypaisa (if Raast QR scan is supported)</option></select>
+        </label>
+        <label>Your account name<input id="payer" required placeholder="Name used for payment"></label>
+        <label>Transaction / Raast reference ID<input id="reference" required placeholder="Enter payment reference"></label>
+        <label>Contact number<input id="phone" inputmode="tel" required placeholder="03XXXXXXXXX"></label>
+        <button class="primary-btn full" type="submit">Submit for verification</button>
+        <p class="small">Payment requests from this form are not saved or verified. Do not treat this form as proof of payment. Any payment must be independently confirmed in the authorized recipient account before a balance is credited.</p>
+        <div id="formResult" class="result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="account" class="section account-section">
+    <div class="section-heading"><span class="eyebrow">MEMBER ACCESS</span><h2>Login or create an account</h2><p>Create an account or sign in securely. Your account is stored on this website server.</p></div>
+    <div class="account-card">
+      <div class="auth-tabs" role="tablist" aria-label="Account access"><button type="button" class="auth-tab" id="loginTab" aria-selected="false">Login</button><button type="button" class="auth-tab active" id="signupTab" aria-selected="true">Sign up</button></div>
+      <form id="loginForm" class="auth-form" hidden><label>Email or phone<input id="loginIdentity" required autocomplete="username" placeholder="Enter email or phone number"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password"></label><button class="primary-btn full" type="submit">Login</button></form>
+      <form id="signupForm" class="auth-form"><label>Full name<input id="signupName" required autocomplete="name" placeholder="Enter your full name"></label><label>Email address (optional)<input id="signupEmail" type="email" autocomplete="email" placeholder="Enter your email"></label><label>Mobile number<input id="signupPhone" required inputmode="tel" autocomplete="tel" placeholder="03XXXXXXXXX"></label><label>Create password<input id="signupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><button class="primary-btn full" type="submit">Create account</button></form>
+      <div id="authResult" class="result auth-result" role="status" aria-live="polite"></div>
+      <p class="small auth-note">Use a unique password. Your password is securely hashed on the server and is never displayed back to you.</p><div id="accountStatus" class="small" role="status" aria-live="polite"></div><button type="button" id="logoutButton" class="outline-btn full" hidden>Log out</button>
+    </div>
+  </section>
+
+  <section id="how" class="section how protected">
+    <div class="section-heading"><span class="eyebrow">CLEAR PROCESS</span><h2>How it works</h2></div>
+    <div class="steps">
+      <div><b>01</b><h3>Choose amount</h3><p>Select one of the four displayed plan amounts.</p></div>
+      <div><b>02</b><h3>Pay by QR</h3><p>Scan using a supported payment app and confirm the recipient name.</p></div>
+      <div><b>03</b><h3>Submit reference</h3><p>Enter your transaction reference for review.</p></div>
+      <div><b>04</b><h3>Manual verification</h3><p>An authorized administrator must verify funds before recording a deposit.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="protected"><strong>ProfitPKR</strong><p>Daily figures are unverified and are not guaranteed returns. This website does not currently process, invest, or pay out money.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
