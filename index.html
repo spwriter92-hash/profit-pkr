@@ -71,13 +71,29 @@
   </section>
 
   <section id="account" class="section account-section">
-    <div class="section-heading"><span class="eyebrow">MEMBER ACCESS</span><h2>Login or create an account</h2><p>Create an account or sign in securely. Your account is stored on this website server.</p></div>
+    <div class="section-heading"><span class="eyebrow">MEMBER ACCESS</span><h2 id="accountHeading">Login or create an account</h2><p id="accountIntro">Sign up with your mobile number. An email address is optional.</p></div>
     <div class="account-card">
-      <div class="auth-tabs" role="tablist" aria-label="Account access"><button type="button" class="auth-tab" id="loginTab" aria-selected="false">Login</button><button type="button" class="auth-tab active" id="signupTab" aria-selected="true">Sign up</button></div>
-      <form id="loginForm" class="auth-form" hidden><label>Email or phone<input id="loginIdentity" required autocomplete="username" placeholder="Enter email or phone number"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password"></label><button class="primary-btn full" type="submit">Login</button></form>
-      <form id="signupForm" class="auth-form"><label>Full name<input id="signupName" required autocomplete="name" placeholder="Enter your full name"></label><label>Email address (optional)<input id="signupEmail" type="email" autocomplete="email" placeholder="Enter your email"></label><label>Mobile number<input id="signupPhone" required inputmode="tel" autocomplete="tel" placeholder="03XXXXXXXXX"></label><label>Create password<input id="signupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><button class="primary-btn full" type="submit">Create account</button></form>
-      <div id="authResult" class="result auth-result" role="status" aria-live="polite"></div>
-      <p class="small auth-note">Use a unique password. Your password is securely hashed on the server and is never displayed back to you.</p><div id="accountStatus" class="small" role="status" aria-live="polite"></div><button type="button" id="logoutButton" class="outline-btn full" hidden>Log out</button>
+      <div id="authControls">
+        <div class="auth-tabs" role="group" aria-label="Account access">
+          <button type="button" class="auth-tab" id="loginTab" aria-pressed="false" aria-controls="loginForm">Login</button>
+          <button type="button" class="auth-tab active" id="signupTab" aria-pressed="true" aria-controls="signupForm">Sign up</button>
+        </div>
+        <form id="loginForm" class="auth-form" method="post" hidden>
+          <label>Mobile number or email<input id="loginIdentity" required maxlength="160" autocomplete="username" placeholder="Enter your mobile number or email"></label>
+          <label>Password<input id="loginPassword" type="password" required maxlength="72" autocomplete="current-password"></label>
+          <button class="primary-btn full" type="submit" data-pending="Logging in…">Login</button>
+        </form>
+        <form id="signupForm" class="auth-form" method="post">
+          <label>Full name<input id="signupName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your full name"></label>
+          <label>Mobile number<input id="signupPhone" type="tel" required maxlength="24" autocomplete="tel" placeholder="03XXXXXXXXX"></label>
+          <label>Email address (optional)<input id="signupEmail" type="email" maxlength="160" autocomplete="email" placeholder="Enter your email"></label>
+          <label>Create password<input id="signupPassword" type="password" required minlength="10" maxlength="72" autocomplete="new-password" placeholder="At least 10 characters"></label>
+          <button class="primary-btn full" type="submit" data-pending="Creating account…">Create account</button>
+        </form>
+      </div>
+      <div id="authResult" class="result auth-result" role="status" aria-live="polite" hidden></div>
+      <div id="accountStatus" class="small" role="status" aria-live="polite"></div>
+      <button type="button" id="logoutButton" class="outline-btn full" data-pending="Logging out…" hidden>Log out</button>
     </div>
   </section>
 

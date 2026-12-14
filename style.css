@@ -9,3 +9,7 @@ body.logged-out .protected-link{display:none!important}
 body.logged-out .topbar nav{display:none!important}
 body.logged-out .menu-btn{display:none!important}
 body.logged-out .account-section{min-height:calc(100vh - 72px);display:block;padding-top:34px;padding-bottom:50px}
+.auth-result:not([hidden]){display:block}
+.auth-result[data-error="true"]{background:#fff0ef;color:#9a2921}
+.account-card button:disabled{cursor:wait;opacity:.7}
+#accountStatus:not(:empty){margin:14px 0}
