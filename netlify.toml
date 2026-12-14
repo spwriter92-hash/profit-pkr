@@ -1,0 +1,10 @@
+[build]
+  command = "mkdir -p dist && cp -R index.html script.js style.css assets dist/"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "no-referrer"
