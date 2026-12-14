@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="#"><span class="brand-mark">P</span> Profit<span>PKR</span></a>
   <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-  <nav id="nav"><a href="#plans" class="protected-link">Plans</a><a href="#deposit" class="protected-link">Deposit</a><a href="#account">Login / Sign up</a><a href="#how" class="protected-link">How it works</a></nav>
+  <nav id="nav"><a href="#plans" class="protected-link">Plans</a><a href="#account">Login / Sign up</a><a href="#how" class="protected-link">How it works</a></nav>
 </header>
 <main>
   <section class="hero protected">
@@ -31,7 +31,6 @@
 
   <section id="plans" class="section protected">
     <div class="section-heading"><span class="eyebrow">CHOOSE AN AMOUNT</span><h2>Investment plans</h2><p>These are plan amounts only, not a promise of profit or a guaranteed payout.</p></div>
-    <div class="notice" role="note"><strong>Important:</strong> Displayed daily figures are unverified and are not guaranteed returns or a promise of payment. This website does not currently process investments.</div>
     <div class="plans">
       <article class="plan"><span class="plan-tag">PLAN 01</span><h3>Starter</h3><div class="price">₨3,000</div><p class="daily-target">Displayed daily figure (unverified): <strong>₨360</strong></p><button class="outline-btn choose" data-amount="3000">Select plan</button></article>
       <article class="plan featured"><span class="plan-tag">PLAN 02</span><h3>Basic</h3><div class="price">₨6,000</div><p class="daily-target">Displayed daily figure (unverified): <strong>₨750</strong></p><button class="primary-btn choose" data-amount="6000">Select plan</button></article>
@@ -40,8 +39,8 @@
     </div>
   </section>
 
-  <section id="deposit" class="section deposit-section protected">
-    <div class="section-heading"><span class="eyebrow">PAYMENT SUBMISSION</span><h2>Deposit with Raast QR</h2><p>Use JazzCash or Easypaisa only if the app supports scanning this Raast QR. Before confirming, check that the recipient shown in your payment app is <strong>SAMAIRA Shop</strong>.</p></div>
+  <section id="deposit" class="section deposit-section protected" aria-labelledby="depositHeading" hidden>
+    <div class="section-heading"><span class="eyebrow">PAYMENT SUBMISSION</span><h2 id="depositHeading" tabindex="-1">Deposit with Raast QR</h2><p>Use JazzCash or Easypaisa only if the app supports scanning this Raast QR. Before confirming, check that the recipient shown in your payment app is <strong>SAMAIRA Shop</strong>.</p></div>
     <div class="deposit-grid">
       <div class="qr-panel">
         <div class="qr-title">Scan to pay</div>
