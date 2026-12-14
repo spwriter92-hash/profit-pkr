@@ -1,10 +1,35 @@
 const nav=document.getElementById('nav');
 document.getElementById('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
-document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',()=>{
-  document.getElementById('amount').value=btn.dataset.amount;
-  location.hash='deposit';
+
+const depositSection = document.getElementById('deposit');
+const depositForm = document.getElementById('depositForm');
+const planAmount = document.getElementById('amount');
+const depositResult = document.getElementById('formResult');
+
+function updateDepositView() {
+  const showDeposit = location.hash === '#deposit' && planAmount.value && !document.body.classList.contains('logged-out');
+  depositSection.hidden = !showDeposit;
+  if (showDeposit) {
+    document.getElementById('depositHeading').focus({ preventScroll: true });
+    depositSection.scrollIntoView({ block: 'start' });
+  }
+}
+
+document.querySelectorAll('.choose').forEach(button => button.addEventListener('click', () => {
+  if (document.body.classList.contains('logged-out')) return;
+  planAmount.value = button.dataset.amount;
+  depositResult.style.display = '';
+  depositResult.textContent = '';
+  nav.classList.remove('open');
+  if (location.hash === '#deposit') {
+    updateDepositView();
+  } else {
+    location.hash = 'deposit';
+  }
 }));
-document.getElementById('depositForm').addEventListener('submit',e=>{
+window.addEventListener('hashchange', updateDepositView);
+
+depositForm.addEventListener('submit',e=>{
   e.preventDefault();
   const data={
     amount:document.getElementById('amount').value,
@@ -13,9 +38,8 @@ document.getElementById('depositForm').addEventListener('submit',e=>{
     reference:document.getElementById('reference').value.trim(),
     phone:document.getElementById('phone').value.trim()
   };
-  const result=document.getElementById('formResult');
-  result.style.display='block';
-  result.textContent='Your payment request has not been sent or saved. Do not treat this form as proof of payment. Verify any payment directly in the authorized recipient account.';
+  depositResult.style.display='block';
+  depositResult.textContent='Your payment request has not been sent or saved. Do not treat this form as proof of payment. Verify any payment directly in the authorized recipient account.';
 });
 
 const loginTab = document.getElementById('loginTab');
@@ -49,6 +73,10 @@ function showAuth(mode) {
 function showAccount(user) {
   const signedIn = Boolean(user);
   document.body.classList.toggle('logged-out', !signedIn);
+  if (!signedIn) {
+    depositForm.reset();
+    depositSection.hidden = true;
+  }
   document.getElementById('authControls').hidden = signedIn;
   document.getElementById('accountIntro').hidden = signedIn;
   document.getElementById('accountHeading').textContent = signedIn ? 'Your account' : 'Login or create an account';
